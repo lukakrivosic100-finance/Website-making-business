@@ -35,6 +35,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#9ca9ba;font-size:.
 
 /* Pexoluma AI chat */
 .ai-fab{position:fixed;right:22px;bottom:22px;z-index:1000;border:0;border-radius:999px;background:linear-gradient(120deg,#a6ff00,#00e5ff);color:#08111a;font-weight:850;padding:15px 20px;box-shadow:0 10px 36px #00e5ff25;cursor:pointer}.ai-panel{position:fixed;right:22px;bottom:85px;width:min(380px,calc(100vw - 28px));height:520px;max-height:calc(100vh - 110px);background:#0e1422;border:1px solid #26344c;border-radius:20px;z-index:1001;box-shadow:0 20px 60px #0008;display:none;overflow:hidden;color:#eef4ff}.ai-panel.open{display:flex;flex-direction:column}.ai-head{padding:16px;background:linear-gradient(110deg,#17253a,#101421);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #28344a}.ai-head b{font-size:15px}.ai-head small{display:block;color:#aab6c9;margin-top:4px}.ai-close{border:0;background:#263248;color:white;border-radius:8px;padding:8px;cursor:pointer}.ai-messages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}.ai-msg{padding:11px 13px;border-radius:13px;max-width:90%;font-size:14px;line-height:1.5;white-space:pre-wrap}.ai-msg.bot{background:#1a2435;align-self:flex-start}.ai-msg.user{background:#254c69;align-self:flex-end}.ai-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 10px}.ai-suggestions button{background:#172233;border:1px solid #2b3d55;color:#cde7ff;padding:7px 10px;border-radius:999px;font-size:12px;cursor:pointer}.ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #28344a}.ai-form input{min-width:0;flex:1;background:#070c15;border:1px solid #2a3b53;border-radius:10px;color:#fff;padding:11px}.ai-form button{border:0;border-radius:10px;padding:0 15px;background:#a6ff00;color:#10150a;font-weight:800}.ai-disclaimer{text-align:center;color:#8291a8;font-size:10px;padding:0 8px 9px}
+
+/* Staff access popup */
+.staff-access-modal{position:fixed;inset:0;z-index:10050;background:rgba(3,7,16,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.staff-access-modal.open{display:flex}
+.staff-access-dialog{position:relative;width:min(1180px,100%);height:min(900px,94vh);background:#090d18;border:1px solid #344158;border-radius:18px;overflow:hidden;box-shadow:0 24px 90px rgba(0,0,0,.55)}
+.staff-access-close{position:absolute;right:12px;top:12px;z-index:2;width:42px;height:42px;border:1px solid #40506a;border-radius:50%;background:#111827;color:#fff;font-size:22px;cursor:pointer}
+.staff-access-frame{width:100%;height:100%;border:0;background:#090d18}
+body.staff-access-open{overflow:hidden}
+@media(max-width:600px){.staff-access-modal{padding:0}.staff-access-dialog{height:100dvh;width:100%;border-radius:0;border:0}.staff-access-close{right:10px;top:10px}}
 </style>
 <script src="language.js" defer></script>
 </head>
@@ -102,7 +111,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#9ca9ba;font-size:.
 </div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact-panel"><div><div class="eyebrow">Your next step starts here</div><h2>Have a business idea? <span style="color:var(--lime)">Let's make it real.</span></h2><p>Tell us a little about what you do and the kind of website you're looking for. We'll get back to you to discuss the right next step.</p></div><div class="contact-actions"><a class="btn" href="https://form.jotform.com/263006158020040" target="_blank" rel="noopener noreferrer">Start your website enquiry <span class="arrow">↗</span></a><a class="btn secondary" href="website-design.html">Read about our services</a><span class="contact-note">No obligation to enquire. We'll confirm the details before any order.</span></div></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-row"><a class="brand" href="#home"><img src="logo.svg" width="34" height="34" alt=""><span>Pexoluma <span class="studio">Studio</span></span></a><div class="footer-links"><a href="website-design.html">Website design</a><a href="products.html">Products</a><a href="business-systems.html">Business systems</a><a href="track-order.html">Track order</a><a href="business-ideas.html">Business ideas</a><a href="https://pexolumastudio.com/terms.html?v=20261202-1">Terms &amp; Conditions</a><a href="#contact">Contact</a><a href="admin.html" rel="nofollow">Staff access</a></div><span>© <span id="year"></span> Pexoluma Studio</span></div><p class="legal-note">All prices are in GBP (£). Third-party services, payment processing and eligible domain renewals are subject to their own terms. Pexoluma Studio is a website-design and digital-products trading name.</p></div></footer>
+<footer><div class="wrap"><div class="footer-row"><a class="brand" href="#home"><img src="logo.svg" width="34" height="34" alt=""><span>Pexoluma <span class="studio">Studio</span></span></a><div class="footer-links"><a href="website-design.html">Website design</a><a href="products.html">Products</a><a href="business-systems.html">Business systems</a><a href="track-order.html">Track order</a><a href="business-ideas.html">Business ideas</a><a href="https://pexolumastudio.com/terms.html?v=20261202-1">Terms &amp; Conditions</a><a href="#contact">Contact</a><a href="#staff-access" id="staffAccessLink" rel="nofollow">Staff access</a></div><span>© <span id="year"></span> Pexoluma Studio</span></div><p class="legal-note">All prices are in GBP (£). Third-party services, payment processing and eligible domain renewals are subject to their own terms. Pexoluma Studio is a website-design and digital-products trading name.</p></div></footer>
 <script>
 (function(){
   var year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
@@ -123,5 +132,39 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#9ca9ba;font-size:.
 <form class="ai-form" id="pexAiForm"><input id="pexAiInput" placeholder="Ask anything…" autocomplete="off" aria-label="Message Pexoluma AI"><button type="submit">Send</button></form><div class="ai-disclaimer">AI answers may be imperfect. Verify important details.</div></div>
 <script>
 (function(){const fab=document.getElementById('pexAiFab'),panel=document.getElementById('pexAiPanel'),close=document.getElementById('pexAiClose'),messages=document.getElementById('pexAiMessages'),form=document.getElementById('pexAiForm'),input=document.getElementById('pexAiInput'),suggest=document.getElementById('pexAiSuggestions');let history=[];function toggle(on){panel.classList.toggle('open',on);if(on)input.focus()}fab.onclick=()=>toggle(true);close.onclick=()=>toggle(false);function add(text,who){const div=document.createElement('div');div.className='ai-msg '+who;div.textContent=text;messages.appendChild(div);messages.scrollTop=messages.scrollHeight;return div}async function send(text){if(!text.trim())return;add(text,'user');history.push({role:'user',content:text});input.value='';suggest.style.display='none';const wait=add('Thinking…','bot');try{const response=await fetch('https://gquuoabsmfjroswckzka.supabase.co/functions/v1/pexoluma-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await response.json();wait.remove();if(!response.ok)throw new Error(data.error||'AI service is not ready yet.');const reply=data.reply||'Sorry, I could not generate a response.';add(reply,'bot');history.push({role:'assistant',content:reply});}catch(err){wait.textContent=err&&err.message?err.message:'The AI assistant could not connect. Please try again.';console.error(err)}}form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});suggest.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));})();
+</script>
+
+<div class="staff-access-modal" id="staffAccessModal" aria-hidden="true">
+ <div class="staff-access-dialog" role="dialog" aria-modal="true" aria-label="Pexoluma staff sign in">
+  <button class="staff-access-close" id="staffAccessClose" type="button" aria-label="Close staff access">×</button>
+  <iframe class="staff-access-frame" id="staffAccessFrame" title="Pexoluma staff login and dashboard" data-src="admin.html"></iframe>
+ </div>
+</div>
+<script>
+(function(){
+ const link=document.getElementById('staffAccessLink');
+ const modal=document.getElementById('staffAccessModal');
+ const frame=document.getElementById('staffAccessFrame');
+ const close=document.getElementById('staffAccessClose');
+ if(!link||!modal||!frame||!close)return;
+ function openStaffAccess(event){
+  if(event)event.preventDefault();
+  if(!frame.src)frame.src=frame.dataset.src;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.classList.add('staff-access-open');
+  close.focus();
+ }
+ function closeStaffAccess(){
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.classList.remove('staff-access-open');
+  link.focus();
+ }
+ link.addEventListener('click',openStaffAccess);
+ close.addEventListener('click',closeStaffAccess);
+ modal.addEventListener('click',function(event){if(event.target===modal)closeStaffAccess()});
+ document.addEventListener('keydown',function(event){if(event.key==='Escape'&&modal.classList.contains('open'))closeStaffAccess()});
+})();
 </script>
 </body></html>
