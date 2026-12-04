@@ -48,7 +48,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
 <div class="eyebrow">Order summary</div><h2 style="margin-top:12px">Your selection</h2>
 <div class="line"><span id="summaryProduct">Google Review NFC Card</span><strong id="summaryQuantity">× 1</strong></div>
 <div class="line total"><span>Total</span><span class="price" id="summaryTotal">£15.00</span></div>
-<p class="note">Prices are in GBP. This order form is for digital products only; physical NFC card purchases use our SumUp Store checkout.</p>
+<p class="note">Prices are in GBP. This order form is for digital products only; physical NFC card purchases use our SumUp Store checkout.</p><p class="note" id="accessCodeNote">Once we receive your order in our system, we will email you your access code.</p>
 </aside>
 </div>
 <p class="fine">Pexoluma Studio · <a href="terms.html" style="text-decoration:underline">Terms &amp; Conditions</a></p>
@@ -58,7 +58,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
  const prices={qr_menu:300,digital_business_card:100};
  const names={qr_menu:"QR Code Menu",digital_business_card:"Digital Business Card"};
  const product=document.getElementById("product"),qty=document.getElementById("quantity");
- const summaryProduct=document.getElementById("summaryProduct"),summaryQuantity=document.getElementById("summaryQuantity"),summaryTotal=document.getElementById("summaryTotal");
+ const summaryProduct=document.getElementById("summaryProduct"),summaryQuantity=document.getElementById("summaryQuantity"),summaryTotal=document.getElementById("summaryTotal"),accessCodeNote=document.getElementById("accessCodeNote");
  const form=document.getElementById("orderForm"),button=document.getElementById("submitButton"),result=document.getElementById("result");
  const params=new URLSearchParams(location.search);
  const paymentReturn=params.get("payment_return")==="1",returnedOrder=params.get("order");
@@ -67,7 +67,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
  function pounds(p){return "£"+(p/100).toFixed(2)}
  function refresh(){
   const n=Math.max(1,Math.min(50,Number(qty.value)||1));
-  summaryProduct.textContent=names[product.value];summaryQuantity.textContent="× "+n;summaryTotal.textContent=pounds(prices[product.value]*n);
+  summaryProduct.textContent=names[product.value];summaryQuantity.textContent="× "+n;summaryTotal.textContent=pounds(prices[product.value]*n);accessCodeNote.textContent=product.value==="qr_menu"?"Once we receive your QR Code Menu order in our system, we will email you your private menu-builder access code.":"Once we receive your Digital Business Card order in our system, we will email you your creator access code.";
  }
  product.addEventListener("change",refresh);qty.addEventListener("input",refresh);refresh();
 
@@ -80,8 +80,8 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
   }).then(async response=>{
    const data=await response.json();if(!response.ok)throw new Error(data.error||"We couldn't confirm the payment yet.");
    if(data.payment_status==="paid"){
-    result.innerHTML='<div class="result"><strong>Payment confirmed — thank you!</strong><p>Your order reference is <strong>'+String(returnedOrder).replace(/[<>&"]/g,"")+'</strong>.</p><p class="muted">Your payment has been verified by SumUp. Your order is confirmed.</p></div>';
-    if(product.value==="qr_menu" && data.menu_access_token){ location.replace("qr-menu-builder.html?access="+encodeURIComponent(data.menu_access_token)); return; }
+    const accessLabel=product.value==="qr_menu"?"private QR Menu builder code":"Digital Business Card creator code";
+    result.innerHTML='<div class="result"><strong>Payment confirmed — thank you!</strong><p>Your order reference is <strong>'+String(returnedOrder).replace(/[<>&"]/g,"")+'</strong>.</p><p class="muted">Your payment has been verified by SumUp. We will email your '+accessLabel+' once your order has been processed. Please check your inbox and junk folder.</p></div>';
     button.textContent="Payment confirmed";
    }else if(data.payment_status==="failed"){
     result.innerHTML='<div class="result"><strong>Payment was not completed.</strong><p class="muted">Please contact Pexoluma Studio if you need help completing your order.</p><p>Order reference: <strong>'+String(returnedOrder).replace(/[<>&"]/g,"")+'</strong></p></div>';
