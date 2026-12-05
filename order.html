@@ -89,8 +89,8 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
  zoom.addEventListener("input",()=>{zoomValue=Number(zoom.value);drawArtwork()});document.getElementById("usbReset").addEventListener("click",()=>{offsetX=0;offsetY=0;zoomValue=1;zoom.value="1";drawArtwork()});
  artCanvas.addEventListener("pointerdown",e=>{if(!uploadedImage)return;artCanvas.setPointerCapture(e.pointerId);dragStart={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY}});
  artCanvas.addEventListener("pointermove",e=>{if(!dragStart)return;const r=artCanvas.getBoundingClientRect();offsetX=dragStart.ox+(e.clientX-dragStart.x)*artCanvas.width/r.width;offsetY=dragStart.oy+(e.clientY-dragStart.y)*artCanvas.height/r.height;drawArtwork()});artCanvas.addEventListener("pointerup",()=>dragStart=null);artCanvas.addEventListener("pointercancel",()=>dragStart=null);
- form.querySelectorAll('input[name="design_choice"]').forEach(el=>el.addEventListener("change",updateDesignVisibility));
  const form=document.getElementById("orderForm"),button=document.getElementById("submitButton"),result=document.getElementById("result");
+ form.querySelectorAll('input[name="design_choice"]').forEach(el=>el.addEventListener("change",updateDesignVisibility));
  const params=new URLSearchParams(location.search);
  const paymentReturn=params.get("payment_return")==="1",returnedOrder=params.get("order");
  const requestedProduct=params.get("product");
@@ -108,7 +108,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
   }).then(async response=>{
    const data=await response.json();if(!response.ok)throw new Error(data.error||"We couldn't confirm the payment yet.");
    if(data.payment_status==="paid"){
-    const accessLabel=product.value==="qr_menu"?"private QR Menu builder code":"Digital Business Card creator code";
+    const accessLabel=product.value==="usb_8gb"?"USB dispatch and tracking details":product.value==="qr_menu"?"private QR Menu builder code":"Digital Business Card creator code";
     result.innerHTML='<div class="result"><strong>Payment confirmed — thank you!</strong><p>Your order reference is <strong>'+String(returnedOrder).replace(/[<>&"]/g,"")+'</strong>.</p><p class="muted">Your payment has been verified by SumUp. We will email your '+accessLabel+' once your order has been processed. Please check your inbox and junk folder.</p></div>';
     button.textContent="Payment confirmed";
    }else if(data.payment_status==="failed"){
