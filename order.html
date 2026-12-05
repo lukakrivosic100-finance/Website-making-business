@@ -44,7 +44,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
 <select id="product" name="product" required>
 <option value="qr_menu">QR Code Menu — £3.00</option>
 <option value="digital_business_card">Digital Business Card — £1.00</option>
-<option value="usb_8gb">Custom 8GB USB Stick — £15.00</option>
+<option value="usb_8gb">Custom 8GB USB Stick — £19.00</option>
 </select>
 <label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="50" value="1" required>
 <div id="usbCustomizer" class="customizer hidden"><h2>Customise your USB stick</h2><p class="muted">Choose one front-side design. VistaPrint's saved USB print panel measures 40.04 × 10.05 mm. Artwork is prepared at 300 DPI and stays inside this printable area.</p>
@@ -75,7 +75,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
 </main>
 <script>
 (function(){
- const prices={qr_menu:300,digital_business_card:100,usb_8gb:1500};
+ const prices={qr_menu:300,digital_business_card:100,usb_8gb:1900};
  const names={qr_menu:"QR Code Menu",digital_business_card:"Digital Business Card",usb_8gb:"Custom 8GB USB Stick"};
  const product=document.getElementById("product"),qty=document.getElementById("quantity");
  const summaryProduct=document.getElementById("summaryProduct"),summaryQuantity=document.getElementById("summaryQuantity"),summaryTotal=document.getElementById("summaryTotal"),accessCodeNote=document.getElementById("accessCodeNote");
