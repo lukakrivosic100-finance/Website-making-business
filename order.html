@@ -53,7 +53,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
 <div class="usb-product-preview"><div class="usb-stick"><div class="usb-metal"></div><div class="usb-body"><div class="usb-print-area"><canvas id="usbArtworkCanvas" width="473" height="119" aria-label="USB printable area preview"></canvas></div></div></div></div>
 <div class="safe-label">Dashed outline = printable safe area · Artwork is clipped to this boundary · Front side only</div><div class="artwork-actions"><label for="usbZoom" style="margin:0">Zoom</label><input id="usbZoom" type="range" min="1" max="3" step="0.05" value="1"><button type="button" class="secondary" id="usbReset" style="width:auto;margin:0">Reset position</button></div><p class="muted" id="usbArtworkStatus" aria-live="polite">Upload an image to see it on the USB stick.</p></div>
 <div id="pexolumaArtwork" class="upload-preview hidden"><img src="https://rendering.documents.cimpress.io/v1/vistaprint-prod/preview?width=1000&referer=mcp-print-on-demand&format=webp&scene=https%3A%2F%2Fcdn.scenes.documents.cimpress.io%2Fv3%2Fassets%2F355c4c17-59c3-494e-8c82-4cdee90bf429%2Frevisions%2Ff1100649-6879-4b88-abf3-8486cbb77c63%2Fcontent&instructions_uri=https%3A%2F%2Finstructions.documents.cimpress.io%2Fv3%2Finstructions%3Apreview%3FdocumentUri%3Dhttps%253A%252F%252Fstorage.documents.cimpress.io%252Fv3%252Fdocuments%252F5195bcbd-6a92-4223-acc1-1df8d5a15515%257E100%252Frevisions%252F627c61e5-908c-499a-a66c-b7cbbea7b161%257E100" alt="Actual Pexoluma Studio USB design on VistaPrint product" style="width:100%;max-height:230px;object-fit:contain;background:#fff;border-radius:12px;padding:10px"><p class="muted">Saved VistaPrint USB Stick 8 GB design · Front preview only.</p></div></div>
-<div id="usbAddress" class="address hidden"><h2>Delivery address</h2><label for="address_line1">Address line 1</label><input id="address_line1" name="address_line1" autocomplete="address-line1" maxlength="160"><label for="address_line2">Address line 2 (optional)</label><input id="address_line2" name="address_line2" autocomplete="address-line2" maxlength="160"><div class="two"><div><label for="city">Town / city</label><input id="city" name="city" autocomplete="address-level2" maxlength="160"></div><div><label for="postcode">Postcode</label><input id="postcode" name="postcode" autocomplete="postal-code" maxlength="160"></div></div><label for="country">Country</label><input id="country" name="country" value="United Kingdom" autocomplete="country-name" maxlength="160"></div>
+<div id="usbAddress" class="address"><h2>Delivery address</h2><label for="address_line1">Address line 1</label><input id="address_line1" name="address_line1" autocomplete="address-line1" maxlength="160" required><label for="address_line2">Address line 2 (optional)</label><input id="address_line2" name="address_line2" autocomplete="address-line2" maxlength="160"><div class="two"><div><label for="city">Town / city</label><input id="city" name="city" autocomplete="address-level2" maxlength="160" required></div><div><label for="postcode">Postcode</label><input id="postcode" name="postcode" autocomplete="postal-code" maxlength="160" required></div></div><label for="country">Country</label><input id="country" name="country" value="United Kingdom" autocomplete="country-name" maxlength="160" required></div>
 <div class="address">
 <h2>Your contact details</h2>
 <label for="customer_name">Full name</label><input id="customer_name" name="customer_name" autocomplete="name" required maxlength="120">
@@ -61,13 +61,13 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
 <label for="customer_phone">Mobile phone number *</label><input id="customer_phone" name="customer_phone" type="tel" autocomplete="tel" minlength="7" maxlength="40" placeholder="+44 7XXX XXXXXX" required>
 </div>
 <button id="submitButton" type="submit">Continue to secure payment</button>
-<p class="note">Your total is calculated by our server. You'll complete payment securely on SumUp before your order is confirmed.</p>
+<p class="note">Your order details are saved before payment. QR Menu and single USB orders use their fixed SumUp payment links; other orders use secure checkout. Fixed-link payments are checked manually before confirmation.</p>
 <div id="result" aria-live="polite"></div>
 </form>
 <aside class="panel summary">
 <div class="eyebrow">Order summary</div><h2 style="margin-top:12px">Your selection</h2>
 <div class="line"><span id="summaryProduct">Google Review NFC Card</span><strong id="summaryQuantity">× 1</strong></div>
-<div class="line total"><span>Total</span><span class="price" id="summaryTotal">£15.00</span></div>
+<div class="line total"><span>Total</span><span class="price" id="summaryTotal">£3.00</span></div>
 <p class="note">Prices are in GBP. Digital products are delivered by email. Physical USB sticks require a delivery address and are dispatched after payment.</p><p class="note" id="accessCodeNote">Once we receive your order in our system, we will email you your access code.</p>
 </aside>
 </div>
@@ -79,12 +79,12 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
  const names={qr_menu:"QR Code Menu",digital_business_card:"Digital Business Card",usb_8gb:"Custom 8GB USB Stick"};
  const product=document.getElementById("product"),qty=document.getElementById("quantity");
  const summaryProduct=document.getElementById("summaryProduct"),summaryQuantity=document.getElementById("summaryQuantity"),summaryTotal=document.getElementById("summaryTotal"),accessCodeNote=document.getElementById("accessCodeNote");
- const usbCustomizer=document.getElementById("usbCustomizer"),usbAddress=document.getElementById("usbAddress"),customerArtwork=document.getElementById("customerArtwork"),pexolumaArtwork=document.getElementById("pexolumaArtwork");
+ const usbCustomizer=document.getElementById("usbCustomizer"),customerArtwork=document.getElementById("customerArtwork"),pexolumaArtwork=document.getElementById("pexolumaArtwork");
  const artworkFile=document.getElementById("usbArtworkFile"),artCanvas=document.getElementById("usbArtworkCanvas"),artCtx=artCanvas.getContext("2d"),zoom=document.getElementById("usbZoom"),artStatus=document.getElementById("usbArtworkStatus");
  let uploadedImage=null,zoomValue=1,offsetX=0,offsetY=0,dragStart=null;
  function selectedDesign(){return form.querySelector('input[name="design_choice"]:checked')?.value||"customer_upload"}
  function drawArtwork(){artCtx.clearRect(0,0,artCanvas.width,artCanvas.height);artCtx.fillStyle="#fff";artCtx.fillRect(0,0,artCanvas.width,artCanvas.height);if(!uploadedImage){artCtx.fillStyle="#6b7280";artCtx.font="16px system-ui";artCtx.textAlign="center";artCtx.fillText("Your artwork preview",artCanvas.width/2,artCanvas.height/2+5);return}const base=Math.max(artCanvas.width/uploadedImage.width,artCanvas.height/uploadedImage.height),scale=base*zoomValue,w=uploadedImage.width*scale,h=uploadedImage.height*scale;artCtx.drawImage(uploadedImage,(artCanvas.width-w)/2+offsetX,(artCanvas.height-h)/2+offsetY,w,h)}
- function updateDesignVisibility(){const isUsb=product.value==="usb_8gb",own=selectedDesign()==="customer_upload";usbCustomizer.classList.toggle("hidden",!isUsb);usbAddress.classList.toggle("hidden",!isUsb);document.querySelectorAll("#usbAddress input").forEach(el=>el.required=isUsb&&el.id!=="address_line2");customerArtwork.classList.toggle("hidden",!isUsb||!own);pexolumaArtwork.classList.toggle("hidden",!isUsb||own);qty.max=isUsb?"50":"1";if(!isUsb)qty.value="1";refresh()}
+ function updateDesignVisibility(){const isUsb=product.value==="usb_8gb",own=selectedDesign()==="customer_upload";usbCustomizer.classList.toggle("hidden",!isUsb);customerArtwork.classList.toggle("hidden",!isUsb||!own);pexolumaArtwork.classList.toggle("hidden",!isUsb||own);qty.max=isUsb?"50":"1";if(!isUsb)qty.value="1";refresh()}
  artworkFile.addEventListener("change",()=>{const file=artworkFile.files?.[0];uploadedImage=null;offsetX=0;offsetY=0;zoomValue=1;zoom.value="1";if(!file){drawArtwork();return}if(!["image/png","image/jpeg","image/webp"].includes(file.type)){artStatus.textContent="Please choose a PNG, JPG or WebP image.";artworkFile.value="";drawArtwork();return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{uploadedImage=img;drawArtwork();artStatus.textContent=(img.width<473||img.height<119)?"Image loaded. It is below the full 300 DPI pixel dimensions; check sharpness before ordering. Drag to position and use Zoom to crop.":"Image loaded. Drag to position and use Zoom to crop."};img.onerror=()=>{artStatus.textContent="That image could not be opened."};img.src=reader.result};reader.readAsDataURL(file)});
  zoom.addEventListener("input",()=>{zoomValue=Number(zoom.value);drawArtwork()});document.getElementById("usbReset").addEventListener("click",()=>{offsetX=0;offsetY=0;zoomValue=1;zoom.value="1";drawArtwork()});
  artCanvas.addEventListener("pointerdown",e=>{if(!uploadedImage)return;artCanvas.setPointerCapture(e.pointerId);dragStart={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY}});
@@ -136,6 +136,14 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
     method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_yjZ1fDtVIWfwjJazteKWsQ_Yxl2-bGK"},body:JSON.stringify(payload)
    });
    const data=await response.json();if(!response.ok)throw new Error(data.error||"We couldn't submit your order.");
+   if(data.payment_method==="fixed_payment_link"){
+    const fixedUrl=new URL(data.checkout_url);
+    if(fixedUrl.hostname!=="pay.sumup.com")throw new Error("The SumUp payment link could not be validated.");
+    result.innerHTML='<div class="result"><strong>Order saved — complete your payment.</strong><p>Your order reference is <strong>'+String(data.order_id).replace(/[<>&"]/g,"")+'</strong>. After paying on SumUp, your order will remain pending until we manually match and confirm the payment.</p></div>';
+    button.textContent="Opening SumUp payment…";
+    location.assign(fixedUrl.href);
+    return;
+   }
    if(!data.checkout_url)throw new Error("Your order was saved, but SumUp did not return a payment link. Please contact us with reference "+data.order_id+".");
    const checkoutUrl=new URL(data.checkout_url);
    if(checkoutUrl.hostname!=="checkout.sumup.com")throw new Error("The secure payment link could not be validated.");
