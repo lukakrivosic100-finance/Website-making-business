@@ -36,7 +36,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
 <main class="wrap">
 <div class="eyebrow">Pexoluma Studio · Secure order request</div>
 <h1>Let's get your order started.</h1>
-<p class="intro">Enter your details below. Once your order is saved, you'll be taken to SumUp's secure payment page to pay.</p>
+<p class="intro">Enter your details below. Your order will be saved, then you’ll go straight to Stripe’s secure payment page.</p>
 <div class="layout">
 <form class="panel" id="orderForm">
 <h2>Your order</h2>
@@ -44,7 +44,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
 <select id="product" name="product" required>
 <option value="qr_menu">QR Code Menu — £3.00</option>
 <option value="digital_business_card">Digital Business Card — £1.00</option>
-<option value="usb_8gb">Custom 8GB USB Stick — £19.00</option>
+
 </select>
 <label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="50" value="1" required>
 <div id="usbCustomizer" class="customizer hidden"><h2>Customise your USB stick</h2><p class="muted">Choose one front-side design. VistaPrint's saved USB print panel measures 40.04 × 10.05 mm. Artwork is prepared at 300 DPI and stays inside this printable area.</p>
@@ -61,14 +61,14 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
 <label for="customer_phone">Mobile phone number *</label><input id="customer_phone" name="customer_phone" type="tel" autocomplete="tel" minlength="7" maxlength="40" placeholder="+44 7XXX XXXXXX" required>
 </div>
 <button id="submitButton" type="submit">Continue to secure payment</button>
-<p class="note">Your order details are saved before payment. QR Menu and single USB orders use their fixed SumUp payment links; other orders use secure checkout. Fixed-link payments are checked manually before confirmation.</p>
+<p class="note">Your order details are saved before payment. Digital Business Card (£1) and QR Code Menu (£3) checkout use Stripe payment links. Complete payment on Stripe; we’ll match your order and confirm it manually.</p>
 <div id="result" aria-live="polite"></div>
 </form>
 <aside class="panel summary">
 <div class="eyebrow">Order summary</div><h2 style="margin-top:12px">Your selection</h2>
 <div class="line"><span id="summaryProduct">Google Review NFC Card</span><strong id="summaryQuantity">× 1</strong></div>
 <div class="line total"><span>Total</span><span class="price" id="summaryTotal">£3.00</span></div>
-<p class="note">Prices are in GBP. Digital products are delivered by email. Physical USB sticks require a delivery address and are dispatched after payment.</p><p class="note" id="accessCodeNote">Once we receive your order in our system, we will email you your access code.</p>
+<p class="note">Prices are in GBP. Digital products are delivered by email after payment is checked.</p><p class="note" id="accessCodeNote">Once we receive your order in our system, we will email you your access code.</p>
 </aside>
 </div>
 <p class="fine">Pexoluma Studio · <a href="terms.html" style="text-decoration:underline">Terms &amp; Conditions</a></p>
@@ -139,15 +139,15 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
    if(data.payment_method==="fixed_payment_link"){
     const fixedUrl=new URL(data.checkout_url);
     if(fixedUrl.hostname!=="pay.sumup.com")throw new Error("The SumUp payment link could not be validated.");
-    result.innerHTML='<div class="result"><strong>Order saved — complete your payment.</strong><p>Your order reference is <strong>'+String(data.order_id).replace(/[<>&"]/g,"")+'</strong>. After paying on SumUp, your order will remain pending until we manually match and confirm the payment.</p></div>';
-    button.textContent="Opening SumUp payment…";
+    result.innerHTML='<div class="result"><strong>Order saved — complete your payment.</strong><p>Your order reference is <strong>'+String(data.order_id).replace(/[<>&"]/g,"")+'</strong>. After paying on Stripe, your order will remain pending until we manually match and confirm the payment.</p></div>';
+    button.textContent="Opening Stripe payment…";
     location.assign(fixedUrl.href);
     return;
    }
    if(!data.checkout_url)throw new Error("Your order was saved, but SumUp did not return a payment link. Please contact us with reference "+data.order_id+".");
    const checkoutUrl=new URL(data.checkout_url);
    if(checkoutUrl.hostname!=="checkout.sumup.com")throw new Error("The secure payment link could not be validated.");
-   button.textContent="Opening SumUp securely…";
+   button.textContent="Opening secure payment…";
    location.assign(checkoutUrl.href);
   }catch(err){result.innerHTML='<p class="error" role="alert">'+String(err.message||"Please try again.").replace(/[<>&"]/g,"")+'</p>';button.disabled=false;button.textContent="Continue to secure payment";}
  });
