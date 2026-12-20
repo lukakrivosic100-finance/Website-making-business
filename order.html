@@ -136,7 +136,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
     method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_yjZ1fDtVIWfwjJazteKWsQ_Yxl2-bGK"},body:JSON.stringify(payload)
    });
    const data=await response.json();if(!response.ok)throw new Error(data.error||"We couldn't submit your order.");
-   if(data.payment_method==="fixed_payment_link"){
+   if(data.payment_method==="fixed_payment_link"||data.payment_method==="stripe_payment_link"){
     const fixedUrl=new URL(data.checkout_url);
     if(fixedUrl.hostname!=="pay.sumup.com")throw new Error("The SumUp payment link could not be validated.");
     result.innerHTML='<div class="result"><strong>Order saved — complete your payment.</strong><p>Your order reference is <strong>'+String(data.order_id).replace(/[<>&"]/g,"")+'</strong>. After paying on Stripe, your order will remain pending until we manually match and confirm the payment.</p></div>';
