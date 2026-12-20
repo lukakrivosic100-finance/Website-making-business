@@ -138,13 +138,13 @@ button{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1017
    const data=await response.json();if(!response.ok)throw new Error(data.error||"We couldn't submit your order.");
    if(data.payment_method==="fixed_payment_link"||data.payment_method==="stripe_payment_link"){
     const fixedUrl=new URL(data.checkout_url);
-    if(fixedUrl.hostname!=="pay.sumup.com")throw new Error("The SumUp payment link could not be validated.");
+    if(fixedUrl.hostname!=="buy.stripe.com")throw new Error("The Stripe payment link could not be validated.");
     result.innerHTML='<div class="result"><strong>Order saved — complete your payment.</strong><p>Your order reference is <strong>'+String(data.order_id).replace(/[<>&"]/g,"")+'</strong>. After paying on Stripe, your order will remain pending until we manually match and confirm the payment.</p></div>';
     button.textContent="Opening Stripe payment…";
     location.assign(fixedUrl.href);
     return;
    }
-   if(!data.checkout_url)throw new Error("Your order was saved, but SumUp did not return a payment link. Please contact us with reference "+data.order_id+".");
+   if(!data.checkout_url)throw new Error("Your order was saved, but the payment provider did not return a payment link. Please contact us with reference "+data.order_id+".");
    const checkoutUrl=new URL(data.checkout_url);
    if(checkoutUrl.hostname!=="checkout.sumup.com")throw new Error("The secure payment link could not be validated.");
    button.textContent="Opening secure payment…";
