@@ -8,7 +8,7 @@
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">Pexo<span>luma</span> Studio · Admin</a><div id="topActions" class="hidden"><button class="secondary" id="refresh">Refresh</button> <button class="danger" id="logout">Sign out</button></div></div></header>
 <main class="wrap">
-<section id="loginPanel" class="panel login"><div class="eyebrow">Private staff area</div><h1>Welcome back.</h1><p class="muted">Sign in to manage Pexoluma orders and customer details.</p><form id="loginForm"><div class="field"><label for="username">Admin username</label><input id="username" autocomplete="username" value="headadmin" required></div><div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" minlength="6" maxlength="12" required></div><button class="full" id="loginButton">Sign in</button><p id="loginError" class="error" aria-live="polite"></p></form><p class="notice">First time here, or forgotten your PIN? Open <a href="admin-setup.html">Admin setup / PIN reset</a>. It lets you set a new PIN securely in Supabase; the existing PIN cannot be recovered.</p></section>
+<section id="loginPanel" class="panel login"><div class="eyebrow">Private staff area</div><h1>Welcome back.</h1><p class="muted">Sign in to manage Pexoluma orders and customer details.</p><form id="loginForm"><div class="field"><label for="username">Admin username</label><input id="username" autocomplete="username" value="headadmin" required></div><div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" minlength="6" maxlength="12" required></div><button type="button" class="full" id="loginButton" onclick="pexolumaDirectLogin()">Sign in</button><p id="loginError" class="error" aria-live="polite"></p></form><p class="notice">First time here, or forgotten your PIN? Open <a href="admin-setup.html">Admin setup / PIN reset</a>. It lets you set a new PIN securely in Supabase; the existing PIN cannot be recovered.</p></section>
 <section id="dashboard" class="hidden">
 <div class="eyebrow">Pexoluma Studio · Operations</div><h1>Orders dashboard</h1><p class="muted">Review customer details, payment status and fulfilment. Delivery and tracking fields appear only for physical products. Supplier costs and gross margins are visible only here.</p>
 <div class="stats"><div class="stat"><span class="muted">All orders</span><strong id="statAll">0</strong></div><div class="stat"><span class="muted">Awaiting payment</span><strong id="statPending">0</strong></div><div class="stat"><span class="muted">Paid</span><strong id="statPaid">0</strong></div><div class="stat"><span class="muted">Gross margin*</span><strong id="statMargin">£0.00</strong></div></div>
@@ -30,6 +30,43 @@
 <p class="notice">*Estimated gross margin uses saved supplier costs and excludes postage, payment fees, tax and other expenses. Mark an order as paid only after checking your payment provider.</p>
 </section>
 </main>
+<script>
+/* Independent login handler: keeps sign-in working even if another dashboard script fails. */
+window.pexolumaDirectLogin = async function () {
+  const button = document.getElementById("loginButton");
+  const error = document.getElementById("loginError");
+  const username = document.getElementById("username");
+  const pin = document.getElementById("pin");
+  if (!button || !error || !username || !pin) return;
+  error.textContent = "";
+  if (!/^\\d{6,12}$/.test(pin.value)) {
+    error.textContent = "Please enter your 6–12 digit PIN.";
+    pin.focus();
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Signing in…";
+  try {
+    const response = await fetch("https://gquuoabsmfjroswckzka.supabase.co/functions/v1/admin-api", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": "sb_publishable_yjZ1fDtVIWfwjJazteKWsQ_Yxl2-bGK"
+      },
+      body: JSON.stringify({ action: "login", username: username.value.trim(), pin: pin.value })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.session) throw new Error(result.error || "Sign-in failed. Please try again.");
+    sessionStorage.setItem("pex_admin_session", result.session);
+    window.location.reload();
+  } catch (err) {
+    error.textContent = err && err.message ? err.message : "Could not connect to the admin service.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign in";
+  }
+};
+</script>
 <script>
 (function(){
 const API="https://gquuoabsmfjroswckzka.supabase.co/functions/v1/admin-api";
