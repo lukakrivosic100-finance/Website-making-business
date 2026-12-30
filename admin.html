@@ -39,7 +39,7 @@ window.pexolumaDirectLogin = async function () {
   const pin = document.getElementById("pin");
   if (!button || !error || !username || !pin) return;
   error.textContent = "";
-  if (!/^\\d{6,12}$/.test(pin.value)) {
+  if (!/^\d{6,12}$/.test(pin.value)) {
     error.textContent = "Please enter your 6–12 digit PIN.";
     pin.focus();
     return;
