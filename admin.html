@@ -61,7 +61,7 @@
       if (!response.ok || !result.session) throw new Error(result.error || "Sign-in failed. Please check your details and try again.");
       sessionStorage.setItem("pex_admin_session", result.session);
       error.textContent = "Signed in. Opening your dashboard…";
-      window.location.reload();
+      window.dispatchEvent(new CustomEvent("pex-admin-login", {detail:{session:result.session}}));
     } catch (err) {
       error.textContent = err && err.message ? err.message : "Could not connect to the admin service. Please try again.";
       busy = false;
@@ -91,6 +91,7 @@ async function loadCardCodes(){const body=$("cardCodeRows"),feedback=$("cardMana
 
 function showDashboard(){ $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("topActions").classList.remove("hidden");loadOrders();loadMonthlyClients();if($("paProduct").value==="digital_card")loadCardCodes()}
 function setSession(s){sessionStorage.setItem("pex_admin_session",s);showDashboard()}
+window.addEventListener("pex-admin-login",event=>{if(event.detail&&event.detail.session)setSession(event.detail.session)});
 $("manualOrderForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("moSubmit"),f=$("moFeedback");b.disabled=true;f.textContent="Saving order…";$("moCreated").classList.add("hidden");try{const d=await call({action:"add_manual_order",customer_name:$("moName").value.trim(),customer_email:$("moEmail").value.trim(),product_name:$("moProduct").value.trim(),total_pence:Math.round(Number($("moTotal").value)*100),payment_status:$("moPayment").value,order_status:$("moStatus").value,admin_notes:$("moNotes").value.trim()},session());$("moRef").value=d.order.order_id;$("moCreated").classList.remove("hidden");f.textContent="Order created successfully.";allOrders.unshift(d.order);render();$("manualOrderForm").reset()}catch(err){f.textContent=err.message}finally{b.disabled=false}});$("moCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("moRef").value);$("moFeedback").textContent="Reference copied."}catch{$("moRef").select()}});
 
 
