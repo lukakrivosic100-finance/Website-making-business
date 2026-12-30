@@ -13,7 +13,7 @@
     if (event) event.preventDefault();
     if (busy) return;
     error.textContent = "";
-    if (!/^\\d{6,12}$/.test(pin.value)) {
+    if (!/^\d{6,12}$/.test(pin.value)) {
       error.textContent = "Please enter your 6–12 digit PIN.";
       pin.focus();
       return;
